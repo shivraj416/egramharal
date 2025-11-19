@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>अर्ज (नमुना)</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* -------------------- RESPONSIVE GOV HEADER -------------------- */
+
+        .site-header {
+            background: linear-gradient(to right, #FF9933, #ffffff, #138808);
+            padding: 12px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        /* Government logo (LEFT SIDE) */
+        .site-header::before {
+            content: "";
+            background: url("assets/img/amrit.png") no-repeat center;
+            background-size: contain;
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 60px;
+            height: 60px;
+            opacity: 0.95;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right: 10px;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #2c3e50;
+            padding-left: 75px; /* space for logo */
+        }
+
+        /* NAVIGATION MENU */
+        .nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav a {
+            color: #2c3e50;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .nav a:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .nav a.active {
+            background: #0C4A85;
+            color: white !important;
+        }
+
+        /* MOBILE MENU BUTTON */
+        .nav-toggle {
+            display: none;
+            background: none;
+            font-size: 30px;
+            border: none;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+
+        /* -------------------- RESPONSIVE BEHAVIOR -------------------- */
+        @media (max-width: 768px) {
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background: white;
+                padding: 15px 0;
+                border-top: 2px solid #ccc;
+            }
+
+            .nav.open {
+                display: flex;
+            }
+
+            .site-header::before {
+                width: 42px;
+                height: 42px;
+                top: 8px;
+                left: 10px;
+            }
+
+            .brand {
+                font-size: 20px;
+                padding-left: 55px;
+            }
+        }
+
+
+
+        /* -------------------- ORIGINAL PAGE DESIGN (UNCHANGED) -------------------- */
+
+        body {
+            margin: 0;
+            padding: 30px 10px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background-color: #f2f5f9;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 20px;
+            margin: auto;
+            max-width: 900px;
+            border-radius: 12px;
+            border: 1px solid #d5d5d5;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .search-box {
+            margin-bottom: 18px;
+            max-width: 320px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 17px;
+        }
+
+        thead {
+            background: #0C4A85;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            border: 1px solid #dcdcdc;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fbff;
+        }
+
+        .download-btn {
+            padding: 7px 12px;
+            background: #0C4A85;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======= HEADER ======= -->
+    <header class="site-header">
+        <div class="container header-flex">
+
+            <a class="brand" href="index.html">ग्रामपंचायत हरळ</a>
+
+            <button id="navToggle" class="nav-toggle">☰</button>
+
+            <nav id="mainNav" class="nav">
+                <a href="index.html">Home</a>
+                <a href="arj.html" class="active">अर्ज (नमुना)</a>
+                <a href="about.html">About</a>
+                <a href="members.html">Members</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="schemes.html">Schemes</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Dashboard</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ======= ORIGINAL CONTENT (UNCHANGED) ======= -->
+
+    <h1>अर्ज (नमुना)</h1>
+
+    <div class="card">
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="अर्ज शोधा...">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>अनुक्रमांक</th>
+                    <th>अर्जाचा विषय</th>
+                    <th>डाउनलोड</th>
+                </tr>
+            </thead>
+            <tbody id="arjTable"></tbody>
+        </table>
+
+    </div>
+
+    <!-- ======= NAV TOGGLE SCRIPT ======= -->
+    <script>
+        const navToggle = document.getElementById("navToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        navToggle.addEventListener("click", () => {
+            mainNav.classList.toggle("open");
+        });
+    </script>
+
+    <!-- ======= ORIGINAL JS (UNCHANGED) ======= -->
+    <script>
+        async function loadArj() {
+            const res = await fetch("/api/arj");
+            const data = await res.json();
+
+            window.arjList = data.arj;
+            renderTable(data.arj);
+        }
+
+        function renderTable(list) {
+            document.getElementById("arjTable").innerHTML =
+                list.length
+                    ? list.map((a, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${a.title}</td>
+                    <td>
+                        <a href="/download/arj/${a.filename}" class="download-btn" download>
+                            डाउनलोड
+                        </a>
+                    </td>
+                </tr>
+            `).join("")
+                    : "<tr><td colspan='3' style='text-align:center;'>काहीही अर्ज उपलब्ध नाहीत</td></tr>";
+        }
+
+        document.getElementById("searchInput").addEventListener("keyup", () => {
+            const q = document.getElementById("searchInput").value.toLowerCase();
+            const filtered = window.arjList.filter(a =>
+                a.title.toLowerCase().includes(q)
+            );
+            renderTable(filtered);
+        });
+
+        loadArj();
+    </script>
+
+</body>
+
+</html>

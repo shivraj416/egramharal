@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Schemes - Gram Panchayat</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .new-dot {
+            width: 10px;
+            height: 10px;
+            background: orange;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        /* -------------------- GOVERNMENT STYLE BACKGROUND -------------------- */
+        body {
+            background-color: #eef2f5;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        /* -------------------- GOV HEADER -------------------- */
+        .site-header {
+            background: linear-gradient(to right, #FF9933, #ffffff, #138808);
+            padding: 12px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+
+            /* 🔥 SPACE RESERVED FOR LOGO (Important) */
+            padding-left: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* -------------------- RESPONSIVE LEFT LOGO -------------------- */
+        .site-header::before {
+            content: "";
+            background: url("assets/img/schemes.png") no-repeat center;
+            background-size: contain;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 75px;
+            height: 75px;
+            opacity: 0.95;
+        }
+
+        /* BRAND NAME */
+        .site-header .brand {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-shadow: 0 0 4px #fff;
+            white-space: nowrap;
+        }
+
+        /* 📱 MOBILE PHONES (All Android & iPhone) */
+        @media (max-width: 480px) {
+
+            .site-header {
+                padding-left: 65px;
+                /* reduce space on mobile */
+            }
+
+            .site-header::before {
+                width: 42px;
+                height: 42px;
+                left: 12px;
+            }
+
+            .site-header .brand {
+                font-size: 20px !important;
+            }
+        }
+
+        /* 📱 TABLETS */
+        @media (max-width: 768px) {
+
+            .site-header {
+                padding-left: 80px;
+            }
+
+            .site-header::before {
+                width: 55px;
+                height: 55px;
+            }
+
+            .site-header .brand {
+                font-size: 24px;
+            }
+        }
+
+        /* -------------------- NAVIGATION -------------------- */
+        .nav a {
+            color: #2c3e50;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 6px;
+        }
+
+        .nav a.active {
+            background: #0C4A85;
+            color: white !important;
+            border-radius: 6px;
+            padding: 10px 16px;
+        }
+
+        /* -------------------- SCHEMES PAGE TITLE -------------------- */
+        main.container h1 {
+            text-align: center;
+            background: #0C4A85;
+            padding: 12px;
+            color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* -------------------- SEARCH BOX -------------------- */
+        .search-box {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px;
+            margin: 0 auto 20px auto;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid #b2c0ce;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #0C4A85;
+            box-shadow: 0 0 6px #0C4A85;
+        }
+
+        /* -------------------- GOV SCHEME TABLE -------------------- */
+        .gov-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid #cdd5df;
+            font-size: 17px;
+        }
+
+        .gov-table th {
+            background: #0C4A85;
+            color: #fff;
+            padding: 12px;
+            border: 1px solid #b2c0ce;
+        }
+
+        .gov-table td {
+            padding: 10px;
+            border: 1px solid #d0d6de;
+            vertical-align: top;
+        }
+
+        .gov-table tr:nth-child(even) {
+            background: #f2f7ff;
+        }
+
+        .gov-table tr:hover {
+            background: #e8f2ff;
+        }
+
+        /* -------------------- DOWNLOAD BUTTON -------------------- */
+        .download-btn {
+            background: #0C4A85;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* -------------------- FOOTER -------------------- */
+        .site-footer {
+            background: #0C4A85;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 15px;
+        }
+
+        /* Flex alignment for header */
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Hide nav-toggle on large screens */
+        .nav-toggle {
+            display: none;
+            font-size: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+
+        /* Default nav style */
+        .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* ---------- MOBILE RESPONSIVE MENU ---------- */
+        @media (max-width: 768px) {
+
+            .nav-toggle {
+                display: block;
+                /* show menu icon */
+            }
+
+            .nav {
+                display: none;
+                /* hide menu initially */
+                flex-direction: column;
+                width: 100%;
+                background: white;
+                padding: 15px;
+                margin-top: 10px;
+                border-top: 2px solid #ccc;
+            }
+
+            .nav.open {
+                display: flex;
+                /* show menu when toggled */
+            }
+
+            .nav a {
+                padding: 10px 0;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="site-header">
+        <div class="container header-flex">
+
+            <a class="brand" href="index.html">ग्रामपंचायत हरळ</a>
+
+            <button id="navToggle" class="nav-toggle">☰</button>
+
+            <nav id="mainNav" class="nav">
+                <a href="index.html">Home</a>
+                <a href="arj.html">अर्ज (नमुना)</a>
+                <a href="about.html">About</a>
+                <a href="members.html">Members</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="schemes.html" class="active">
+                    Schemes <span id="dotSchemes" class="new-dot" style="display:none;"></span>
+                </a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html" class="cta">Dashboard</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+
+    <main class="container">
+        <h1>शासकीय योजना</h1>
+
+        <input type="text" id="schemeSearch" class="search-box" placeholder="योजना शोधा…">
+
+        <!-- NEW GOV STYLE TABLE -->
+        <table class="gov-table">
+            <thead>
+                <tr>
+                    <th>अनुक्रमांक</th>
+                    <th>योजनेचे नाव</th>
+                    <th>विवरण</th>
+                    <th>फाईल</th>
+                </tr>
+            </thead>
+            <tbody id="schemeTable"></tbody>
+        </table>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container"><small>✅ © ग्रामपंचायत हरळ</small></div>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const socket = io({
+            reconnectionDelayMax: 500, // 🔥 reconnect faster
+        });
+        const schemeTable = document.getElementById("schemeTable");
+        const schemeSearch = document.getElementById("schemeSearch");
+        const dotSchemes = document.getElementById("dotSchemes");
+
+        let allSchemes = [];
+
+        function showSchemeDot() {
+            if (localStorage.getItem("newSchemes") === "yes") {
+                dotSchemes.style.display = "inline-block";
+            }
+        }
+        showSchemeDot();
+
+        socket.on("new-data", (data) => {
+            if (data.type === "schemes") {
+                localStorage.setItem("newSchemes", "yes");
+                showSchemeDot();
+                loadSchemes();
+            }
+        });
+
+        window.addEventListener("load", () => {
+            localStorage.setItem("newSchemes", "no");
+            dotSchemes.style.display = "none";
+        });
+
+        /* -------------------- RENDER TABLE -------------------- */
+        function renderSchemes(schemes) {
+            schemeTable.innerHTML = "";
+
+            if (!schemes.length) {
+                schemeTable.innerHTML = `
+                    <tr><td colspan="4" style="text-align:center;">योजना उपलब्ध नाहीत</td></tr>`;
+                return;
+            }
+
+            schemes.forEach((s, i) => {
+                let fileHTML = "—";
+
+                if (s.fileUrl) {
+                    if (s.fileType === "pdf") {
+                        fileHTML = `
+            <a class="download-btn" href="${s.fileUrl}" download>
+                PDF डाउनलोड
+            </a>`;
+                    } else if (s.fileType === "doc") {
+                        fileHTML = `
+            <a class="download-btn" href="${s.fileUrl}" download>
+                दस्तऐवज डाउनलोड
+            </a>`;
+                    } else if (s.fileType === "image") {
+                        fileHTML = `
+            <img src="${s.fileUrl}" style="width:90px; border-radius:6px;" />
+            <a class="download-btn" href="${s.fileUrl}" download>डाउनलोड</a>`;
+                    } else {
+                        fileHTML = `
+            <a class="download-btn" href="${s.fileUrl}" download>
+                फाईल डाउनलोड
+            </a>`;
+                    }
+                }
+
+
+                schemeTable.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${s.title}</td>
+                        <td>${s.description}</td>
+                        <td>${fileHTML}</td>
+                    </tr>`;
+            });
+        }
+
+        /* -------------------- FETCH -------------------- */
+        function loadSchemes() {
+            fetch("/api/schemes")
+                .then(res => res.json())
+                .then(data => {
+                    allSchemes = data.schemes;
+                    renderSchemes(allSchemes);
+                })
+                .catch(err => console.error("Scheme load error:", err));
+        }
+        loadSchemes();
+
+        /* -------------------- SEARCH -------------------- */
+        schemeSearch.addEventListener("keyup", () => {
+            const q = schemeSearch.value.toLowerCase();
+
+            const filtered = allSchemes.filter(
+                s =>
+                    s.title.toLowerCase().includes(q) ||
+                    s.description.toLowerCase().includes(q)
+            );
+
+            renderSchemes(filtered);
+        });
+
+        const navToggle = document.getElementById("navToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        navToggle.addEventListener("click", () => {
+            mainNav.classList.toggle("open");
+        });
+    </script>
+
+</body>
+
+</html>

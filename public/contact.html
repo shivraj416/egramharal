@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact - Gram Panchayat</title>
+    <!-- ✅ Favicon added -->
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<style>
+    /* -------------------- GOVERNMENT STYLE BACKGROUND -------------------- */
+    body {
+        background-color: #eef2f5;
+        font-family: 'Noto Sans Devanagari', sans-serif;
+        margin: 0;
+    }
+
+    /* -------------------- HEADER (Government Tricolor Look) -------------------- */
+    .site-header {
+        background: linear-gradient(to right, #FF9933, #ffffff, #138808);
+        padding: 12px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .site-header .brand {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2c3e50;
+        text-shadow: 0 0 4px #fff;
+    }
+
+    /* -------------------- NAVIGATION -------------------- */
+    .nav a {
+        color: #2c3e50;
+        font-weight: 600;
+        padding: 10px 14px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .nav a:hover {
+        background: rgba(0, 0, 0, 0.08);
+        border-radius: 6px;
+    }
+
+    .nav a.active {
+        background: #0C4A85;
+        color: white !important;
+        border-radius: 6px;
+    }
+
+    /* -------------------- PAGE TITLE -------------------- */
+    main.container h1 {
+        text-align: center;
+        background: #0C4A85;
+        padding: 12px;
+        color: #fff;
+        border-radius: 10px;
+        margin: 20px 0;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* -------------------- CONTACT INFO -------------------- */
+    #contactInfo {
+        background: white;
+        padding: 14px;
+        border-radius: 10px;
+        border-left: 5px solid #0C4A85;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    /* -------------------- CONTACT FORM -------------------- */
+    #contactForm {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #cfd7df;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        max-width: 550px;
+        margin: auto;
+    }
+
+    #contactForm label {
+        font-weight: 600;
+        color: #08345c;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    #contactForm input,
+    #contactForm textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #b2c0ce;
+        border-radius: 8px;
+        margin-bottom: 14px;
+        background: #f9fbfc;
+        font-size: 15px;
+    }
+
+    #contactForm input:focus,
+    #contactForm textarea:focus {
+        border-color: #0C4A85;
+        box-shadow: 0 0 6px #0C4A85;
+        outline: none;
+    }
+
+    /* -------------------- BUTTON -------------------- */
+    #contactForm button {
+        background: #0C4A85;
+        border: none;
+        padding: 10px 14px;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    #contactForm button:hover {
+        background: #08345c;
+    }
+
+    /* -------------------- FOOTER -------------------- */
+    .site-footer {
+        background: #0C4A85;
+        color: #fff;
+        padding: 15px;
+        text-align: center;
+        margin-top: 30px;
+        font-size: 15px;
+    }
+</style>
+
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html">ग्रामपंचायत हरळ</a>
+            <button id="navToggle6" class="nav-toggle">☰</button>
+            <nav id="mainNav6" class="nav">
+                <a href="index.html">Home</a>
+                <a href="arj.html">अर्ज (नमुना)</a>
+                <a href="about.html">About</a>
+                <a href="members.html">Members</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="schemes.html">Schemes</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="login.html" class="cta">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Contact Us</h1>
+        <p id="contactInfo">Address, phone, email, office hours.</p>
+
+        <form id="contactForm">
+            <label>Name
+                <input type="text" name="name" required>
+            </label>
+
+            <label>Email
+                <input type="email" name="email" required>
+            </label>
+
+            <label>Message
+                <textarea name="message" required></textarea>
+            </label>
+
+            <button type="submit">Send</button>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>✅ © ग्रामपंचायत हरळ</small>
+        </div>
+    </footer>
+
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- 🌟 Only ONE socket instance -->
+    <script>
+        const socket = io();
+
+        socket.on('new-data', (data) => {
+            if (data.type === "contact") {
+                console.log("New contact update received");
+            }
+        });
+    </script>
+
+    <!-- ⭐ CONTACT FORM BACKEND INTEGRATION -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const res = await fetch('/api/send-message', {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: this.name.value,
+                    email: this.email.value,
+                    message: this.message.value
+                })
+            });
+
+            if (!res.ok) {
+                alert("❌ Server not responding (404). Backend route missing.");
+                return;
+            }
+
+            const data = await res.json();
+
+            if (data.success) {
+                alert(" Server is busy!!");
+                this.reset();
+            } else {
+                alert("❌ Failed to send message.");
+            }
+        });
+
+    </script>
+
+    <!-- REMOVE SECOND SOCKET FROM script.js -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
